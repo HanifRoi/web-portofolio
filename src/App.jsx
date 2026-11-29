@@ -1,6 +1,7 @@
 const navigation = [
   { label: "Tentang", href: "#about" },
   { label: "Proyek", href: "#projects" },
+  { label: "Sertifikat", href: "#certificates" },
   { label: "Kontak", href: "#contact" },
 ];
 
@@ -134,6 +135,84 @@ const projects = [
   },
 ];
 
+const certificates = [
+  {
+    year: "2026",
+    type: "Hak Kekayaan Intelektual",
+    title: "Aplikasi Deteksi & Keamanan Tanda Tangan Digital E-Sertifikat",
+    issuer: "Kemenkumham RI",
+    date: "Agustus 2026",
+    file: "SuratCiptaan_EC002026140850.pdf",
+  },
+  {
+    year: "2026",
+    type: "Kursus profesional · 36,5 jam",
+    title: "Laravel: Pemula sampai Mahir",
+    issuer: "Programmer Zaman Now",
+    date: "November 2026",
+    file: "Sertifikat-Udemy-Laravel.pdf",
+  },
+  {
+    year: "2026",
+    type: "Kursus profesional · 10,5 jam",
+    title: "React.js: Pemula sampai Mahir",
+    issuer: "Programmer Zaman Now",
+    date: "November 2026",
+    file: "Sertifikat-Udemy-ReactJs.pdf",
+  },
+  {
+    year: "2026",
+    type: "Bootcamp",
+    title: "Python Fundamentals: Your First Step Into Machine Learning",
+    issuer: "Aksademy · Aksara Teknologi Mandiri",
+    date: "November 2026",
+    file: "HanifRoihan-sertifikat-AKS-26A0NF.pdf",
+  },
+  {
+    year: "2026",
+    type: "Konferensi · Presenter",
+    title: "2nd National Conference on Informatics Education (NACIE)",
+    issuer: "Universitas Trunodjoyo Madura",
+    date: "September 2026",
+    file: "HanifRoihan_Presenter_2ndNACIE.png",
+  },
+  {
+    year: "2025–26",
+    type: "Pengalaman profesional · Magang",
+    title: "Web Developer Intern",
+    issuer: "CAZH ACADEMY",
+    date: "September 2025 – Februari 2026",
+    file: "HanifRoihan_MAGANG.pdf",
+  },
+  {
+    year: "2025",
+    type: "Capstone project",
+    title: "Peserta Capstone Project · EXPO CODEX",
+    issuer: "Universitas Putra Bangsa",
+    date: "2025",
+    file: "Sertifikat-Peserta-EXPO-CODEX-HanifRoihan.pdf",
+  },
+  {
+    year: "2024",
+    type: "Kuliah umum",
+    title: "Digital Marketing",
+    issuer: "Universitas Kristen Maranatha & Andi Academy",
+    date: "Januari 2024",
+    file: "HanifRoihan_Digital_Marketing.pdf",
+  },
+  {
+    year: "2023",
+    type: "Kuliah umum",
+    title: "Analisa dan Visualisasi Data Menggunakan Tableau",
+    issuer: "Universitas Putra Bangsa",
+    date: "Januari 2023",
+    file: "Sertifikat-Tableau-HanifRoihan.pdf",
+  },
+];
+
+const certificateUrl = (file) =>
+  `https://github.com/HanifRoi/my-certificates/blob/main/sertifikat/${file}`;
+
 function App() {
   return (
     <div className="overflow-hidden">
@@ -190,6 +269,16 @@ function App() {
                 href="#contact"
               >
                 Hubungi saya
+              </a>
+              <a
+                className="inline-flex min-h-12 items-center gap-3 border border-ink bg-lime px-5 text-sm font-bold text-ink shadow-[3px_3px_0_0_#18201d] transition duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                download="CV_Hanif_Roihan.pdf"
+                href="/CV_Hanif_Roihan.pdf"
+              >
+                Unduh CV
+                <span aria-hidden="true" className="font-mono text-base">
+                  ↓
+                </span>
               </a>
             </div>
             <div className="mt-14 flex items-center gap-4 border-t border-line pt-5 text-xs font-semibold uppercase tracking-widest text-muted sm:mt-20">
@@ -381,6 +470,65 @@ function App() {
                 </div>
               </article>
             ))}
+          </div>
+        </section>
+
+        <section className="border-y border-line bg-white/50" id="certificates">
+          <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:px-16 lg:py-24">
+            <div className="lg:sticky lg:top-10 lg:self-start">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
+                03 / Sertifikat & pengakuan
+              </p>
+              <h2 className="max-w-md font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
+                Terus belajar. Berani berkarya.
+              </h2>
+              <p className="mt-5 max-w-sm text-sm leading-6 text-muted sm:text-base sm:leading-7">
+                Pilihan kursus, pengalaman, karya ilmiah, dan pencapaian selama
+                perjalanan akademik dan profesional saya.
+              </p>
+              <a
+                className="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-ink pb-1 text-sm font-bold text-ink transition-colors hover:border-orange hover:text-orange"
+                href="https://github.com/HanifRoi/my-certificates"
+                rel="noreferrer"
+                target="_blank"
+              >
+                Arsip semua dokumen <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <ol className="divide-y divide-line border-y border-line">
+              {certificates.map((certificate, index) => (
+                <li
+                  className="grid gap-3 py-5 sm:grid-cols-[5.5rem_1fr_auto] sm:items-center sm:gap-5 sm:py-6"
+                  key={certificate.file}
+                >
+                  <span className="font-mono text-xs font-medium text-muted">
+                    {certificate.year} <span className="text-line">/</span>{" "}
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-orange sm:text-xs">
+                      {certificate.type}
+                    </p>
+                    <h3 className="mt-1 font-display text-lg font-semibold leading-snug text-ink sm:text-xl">
+                      {certificate.title}
+                    </h3>
+                    <p className="mt-1 text-xs leading-5 text-muted sm:text-sm">
+                      {certificate.issuer} · {certificate.date}
+                    </p>
+                  </div>
+                  <a
+                    aria-label={`Lihat dokumen: ${certificate.title}`}
+                    className="inline-flex min-h-10 w-fit items-center gap-2 border border-line bg-white px-3 text-xs font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange sm:justify-self-end"
+                    href={certificateUrl(certificate.file)}
+                    rel="noreferrer"
+                    target="_blank"
+                  >
+                    Lihat dokumen <span aria-hidden="true">↗</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
       </main>
