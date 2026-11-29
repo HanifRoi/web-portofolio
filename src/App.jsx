@@ -1,88 +1,138 @@
 const navigation = [
-  { label: 'Tentang', href: '#about' },
-  { label: 'Proyek', href: '#projects' },
-  { label: 'Kontak', href: '#contact' },
-]
+  { label: "Tentang", href: "#about" },
+  { label: "Proyek", href: "#projects" },
+  { label: "Kontak", href: "#contact" },
+];
 
 const projects = [
   {
-    number: '01',
-    category: 'Tugas akhir · Aplikasi web',
-    title: 'CAZHSECURE',
-    subtitle: 'Sistem verifikasi e-sertifikat berbasis kriptografi',
+    number: "01",
+    category: "Tugas akhir · Aplikasi web",
+    title: "CAZHSECURE",
+    subtitle: "Sistem verifikasi e-sertifikat berbasis kriptografi",
     description:
-      'Sistem informasi terpusat untuk menerbitkan, mengelola, dan memverifikasi keaslian e-sertifikat. Tanda tangan digital RSA 2048-bit dan hashing SHA3-512 membantu mendeteksi perubahan pada dokumen PDF.',
+      "Sistem informasi terpusat untuk menerbitkan, mengelola, dan memverifikasi keaslian e-sertifikat. Tanda tangan digital RSA 2048-bit dan hashing SHA3-512 membantu mendeteksi perubahan pada dokumen PDF.",
     cover: {
-      src: '/images/cazhsecure-1.png',
-      alt: 'Dashboard admin CAZHSECURE dengan statistik e-sertifikat dan status kriptografi',
-      caption: 'Dashboard admin CAZHSECURE',
-      fit: 'contain',
+      src: "/images/cazhsecure-1.png",
+      alt: "Dashboard admin CAZHSECURE dengan statistik e-sertifikat dan status kriptografi",
+      caption: "Dashboard admin CAZHSECURE",
+      fit: "contain",
     },
     verificationScreenshots: [
       {
-        src: '/images/cazhsecure-7.png',
-        alt: 'CAZHSECURE menyatakan dokumen sertifikat asli valid',
-        label: 'Dokumen asli · valid',
+        src: "/images/cazhsecure-7.png",
+        alt: "CAZHSECURE menyatakan dokumen sertifikat asli valid",
+        label: "Dokumen asli · valid",
       },
       {
-        src: '/images/cazhsecure-8.png',
-        alt: 'CAZHSECURE mendeteksi dokumen sertifikat yang telah dimanipulasi',
-        label: 'Dokumen diubah · ditolak',
+        src: "/images/cazhsecure-8.png",
+        alt: "CAZHSECURE mendeteksi dokumen sertifikat yang telah dimanipulasi",
+        label: "Dokumen diubah · ditolak",
       },
     ],
     stack: [
-      'Laravel 12',
-      'PHP 8.2',
-      'MySQL',
-      'Tailwind CSS',
-      'Chart.js',
-      'SweetAlert2',
-      'phpseclib3',
-      'FPDI',
-      'SimpleSoftwareIO/QrCode',
+      "Laravel 12",
+      "PHP 8.2",
+      "MySQL",
+      "Tailwind CSS",
+      "Chart.js",
+      "SweetAlert2",
+      "phpseclib3",
+      "FPDI",
+      "SimpleSoftwareIO/QrCode",
     ],
     results: [
-      { value: '100%', label: 'akurasi verifikasi · 20 dokumen' },
-      { value: '0,216 dtk', label: 'rata-rata penandatanganan' },
-      { value: '51,56%', label: 'sensitivitas hash' },
+      { value: "100%", label: "akurasi verifikasi · 20 dokumen" },
+      { value: "0,216 dtk", label: "rata-rata penandatanganan" },
+      { value: "51,56%", label: "sensitivitas hash" },
     ],
-    resultsTitle: 'Hasil pengujian skripsi',
-    repository: 'https://github.com/HanifRoi/sertifikat-secure',
+    resultsTitle: "Hasil pengujian skripsi",
+    repository: "https://github.com/HanifRoi/sertifikat-secure",
   },
   {
-    number: '02',
-    category: 'Capstone · Kelompok 6',
-    title: 'Smart Trash Bin IoT',
-    subtitle: 'Tempat sampah pintar dengan pemilahan otomatis',
+    number: "02",
+    category: "Capstone · Kelompok 6",
+    title: "Smart Trash Bin IoT",
+    subtitle: "Tempat sampah pintar dengan pemilahan otomatis",
     description:
-      'Prototipe berbasis ESP32 yang memilah sampah logam dan non-logam secara otomatis. Sensor ultrasonik memantau kapasitas kompartemen; status dikirim ke Blynk dan peringatan Telegram dikirim saat tong mencapai 90%.',
+      "Prototipe berbasis ESP32 yang memilah sampah logam dan non-logam secara otomatis. Sensor ultrasonik memantau kapasitas kompartemen; status dikirim ke Blynk dan peringatan Telegram dikirim saat tong mencapai 90%.",
     cover: {
-      src: '/images/smart-trash-bin.jpeg',
-      alt: 'Prototipe Smart Trash Bin dengan kompartemen pemilah sampah logam dan non-logam',
-      caption: 'Prototipe pemilah sampah otomatis',
-      fit: 'cover',
+      src: "/images/smart-trash-bin.jpeg",
+      alt: "Prototipe Smart Trash Bin dengan kompartemen pemilah sampah logam dan non-logam",
+      caption: "Prototipe pemilah sampah otomatis",
+      fit: "cover",
     },
     verificationScreenshots: [],
     stack: [
-      'ESP32',
-      'C++',
-      'Arduino IDE',
-      'Blynk',
-      'Telegram Bot API',
-      'Sensor IR',
-      'Proximity induktif',
-      'HC-SR04',
-      'Servo SG90',
-      'LCD 16×2 I2C',
+      "ESP32",
+      "C++",
+      "Arduino IDE",
+      "Blynk",
+      "Telegram Bot API",
+      "Sensor IR",
+      "Proximity induktif",
+      "HC-SR04",
+      "Servo SG90",
+      "LCD 16×2 I2C",
     ],
     results: [
-      { value: '13', label: 'jenis objek diuji' },
-      { value: '90%', label: 'ambang notifikasi penuh' },
+      { value: "13", label: "jenis objek diuji" },
+      { value: "90%", label: "ambang notifikasi penuh" },
     ],
-    resultsTitle: 'Pengujian sistem',
-    repository: 'https://github.com/HanifRoi/IOT-PemilahDanNotifSampah',
+    resultsTitle: "Pengujian sistem",
+    repository: "https://github.com/HanifRoi/IOT-PemilahDanNotifSampah",
   },
-]
+  {
+    number: "03",
+    category: "WordPress · Website sekolah",
+    title: "SD Muhammadiyah Al Kautsar",
+    subtitle: "Profil sekolah dan informasi penerimaan siswa",
+    description:
+      "Website SD Muhammadiyah Al Kautsar Sruweng untuk mengenalkan profil dan kegiatan sekolah, membantu calon keluarga menemukan informasi SPMB, serta mengikuti kabar prestasi dan karya siswa.",
+    cover: {
+      src: "/images/sd-muhammadiyah-al-kautsar.png",
+      alt: "Logo SD Muhammadiyah Al Kautsar",
+      caption: "Identitas SD Muhammadiyah Al Kautsar",
+      fit: "contain",
+      surface: "bg-[#f5f7ed]",
+    },
+    verificationScreenshots: [],
+    stack: ["WordPress"],
+    stackTitle: "Platform",
+    results: [
+      { value: "SPMB", label: "informasi penerimaan siswa baru" },
+      { value: "Berita", label: "prestasi, karya, dan kegiatan siswa" },
+    ],
+    resultsTitle: "Konten utama",
+    repository: "https://sdmalkautsar.sch.id/",
+    actionLabel: "Kunjungi website",
+  },
+  {
+    number: "04",
+    category: "WordPress · Portal perjalanan",
+    title: "TitikJalan",
+    subtitle: "Cerita destinasi, kuliner, dan perjalanan",
+    description:
+      "Portal perjalanan yang menyajikan artikel destinasi wisata dan kuliner, dari rekomendasi tempat hingga ulasan perjalanan. Situs juga menyediakan halaman booking dan kontak untuk pengunjung.",
+    cover: {
+      src: "/images/titikjalan-menganti.jpg",
+      alt: "Pemandangan pantai dan jalur tebing di Pantai Menganti, Kebumen",
+      caption: "Destinasi pilihan · Pantai Menganti",
+      fit: "cover",
+      surface: "bg-[#e9eef0]",
+    },
+    verificationScreenshots: [],
+    stack: ["WordPress"],
+    stackTitle: "Platform",
+    results: [
+      { value: "Wisata", label: "destinasi dan ulasan perjalanan" },
+      { value: "Kuliner", label: "cerita dan rekomendasi kuliner" },
+    ],
+    resultsTitle: "Ruang eksplorasi",
+    repository: "https://titikjalan.com/",
+    actionLabel: "Kunjungi website",
+  },
+];
 
 function App() {
   return (
@@ -95,7 +145,10 @@ function App() {
         >
           HANIF ROIHAN<span className="text-orange">.</span>
         </a>
-        <nav aria-label="Navigasi utama" className="flex items-center gap-5 sm:gap-9">
+        <nav
+          aria-label="Navigasi utama"
+          className="flex items-center gap-5 sm:gap-9"
+        >
           {navigation.map((item) => (
             <a
               className="text-xs font-semibold text-muted transition-colors hover:text-ink sm:text-sm"
@@ -169,7 +222,9 @@ function App() {
               </div>
               <div className="flex items-end justify-between border-t border-ink/30 pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
                 <span>Ruang untuk ide berikutnya</span>
-                <span aria-hidden="true" className="text-xl">↗</span>
+                <span aria-hidden="true" className="text-xl">
+                  ↗
+                </span>
               </div>
             </div>
             <span className="absolute -right-3 top-1/3 h-16 w-16 rounded-full border-10 border-orange sm:-right-5 sm:h-24 sm:w-24 sm:border-14" />
@@ -196,7 +251,10 @@ function App() {
           </div>
         </section>
 
-        <section className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24" id="projects">
+        <section
+          className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24"
+          id="projects"
+        >
           <div className="mb-10 flex flex-col gap-5 border-b border-line pb-7 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
@@ -207,8 +265,8 @@ function App() {
               </h2>
             </div>
             <p className="max-w-md text-sm leading-6 text-muted sm:text-base">
-              Proyek pilihan yang menunjukkan cara saya berpikir, membangun,
-              dan belajar.
+              Proyek pilihan yang menunjukkan cara saya berpikir, membangun, dan
+              belajar.
             </p>
           </div>
 
@@ -220,34 +278,40 @@ function App() {
                     <figure className="overflow-hidden border border-line bg-[#eef0f4]">
                       <img
                         alt={project.cover.alt}
-                        className={`w-full ${project.cover.fit === 'cover' ? 'aspect-[1.4] object-cover object-center sm:aspect-[1.65]' : 'aspect-[1.65] object-contain'}`}
+                        className={`w-full ${project.cover.fit === "cover" ? "aspect-[1.4] object-cover object-center sm:aspect-[1.65]" : "aspect-[1.65] object-contain"}`}
                         loading="lazy"
                         src={project.cover.src}
                       />
                       <figcaption className="flex items-center justify-between gap-4 border-t border-line bg-white px-4 py-3 text-xs font-medium text-muted sm:px-5">
                         <span>{project.cover.caption}</span>
-                        <span className="font-mono">01 / 0{project.verificationScreenshots.length + 1}</span>
+                        <span className="font-mono">
+                          01 / 0{project.verificationScreenshots.length + 1}
+                        </span>
                       </figcaption>
                     </figure>
 
                     {project.verificationScreenshots.length > 0 && (
                       <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
-                        {project.verificationScreenshots.map((screenshot, index) => (
-                          <figure className="min-w-0" key={screenshot.src}>
-                            <div className="overflow-hidden border border-line bg-white">
-                              <img
-                                alt={screenshot.alt}
-                                className="aspect-[1.5] w-full object-cover object-top"
-                                loading="lazy"
-                                src={screenshot.src}
-                              />
-                            </div>
-                            <figcaption className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold text-muted sm:text-xs">
-                              <span>{screenshot.label}</span>
-                              <span className="font-mono">0{index + 2} / 03</span>
-                            </figcaption>
-                          </figure>
-                        ))}
+                        {project.verificationScreenshots.map(
+                          (screenshot, index) => (
+                            <figure className="min-w-0" key={screenshot.src}>
+                              <div className="overflow-hidden border border-line bg-white">
+                                <img
+                                  alt={screenshot.alt}
+                                  className="aspect-[1.5] w-full object-cover object-top"
+                                  loading="lazy"
+                                  src={screenshot.src}
+                                />
+                              </div>
+                              <figcaption className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold text-muted sm:text-xs">
+                                <span>{screenshot.label}</span>
+                                <span className="font-mono">
+                                  0{index + 2} / 03
+                                </span>
+                              </figcaption>
+                            </figure>
+                          ),
+                        )}
                       </div>
                     )}
                   </div>
@@ -258,7 +322,7 @@ function App() {
                         {project.category}
                       </p>
                       <span className="font-mono text-xs text-muted">
-                        {project.number} / 02
+                        {project.number} / 0{projects.length}
                       </span>
                     </div>
                     <h3 className="mt-4 font-display text-4xl font-semibold leading-none text-ink sm:text-5xl">
@@ -291,7 +355,7 @@ function App() {
 
                     <div className="mt-7 border-t border-line pt-5">
                       <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-ink">
-                        Teknologi
+                        {project.stackTitle || "Teknologi"}
                       </p>
                       <ul className="flex flex-wrap gap-2">
                         {project.stack.map((technology) => (
@@ -311,7 +375,7 @@ function App() {
                       rel="noreferrer"
                       target="_blank"
                     >
-                      Lihat repository <span aria-hidden="true">↗</span>
+                      {project.actionLabel || "Lihat repository"} <span aria-hidden="true">↗</span>
                     </a>
                   </div>
                 </div>
@@ -328,7 +392,7 @@ function App() {
         </div>
       </footer>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
