@@ -2,6 +2,7 @@ const navigation = [
   { label: "Tentang", href: "#about" },
   { label: "Proyek", href: "#projects" },
   { label: "Sertifikat", href: "#certificates" },
+  { label: "Toolkit", href: "#toolkit" },
   { label: "Kontak", href: "#contact" },
 ];
 
@@ -213,6 +214,54 @@ const certificates = [
 const certificateUrl = (file) =>
   `https://github.com/HanifRoi/my-certificates/blob/main/sertifikat/${file}`;
 
+const toolGroups = [
+  {
+    category: "Pengembangan web",
+    tools: ["React", "Tailwind CSS", "Laravel", "PHP", "WordPress"],
+  },
+  {
+    category: "Data & database",
+    tools: ["MySQL"],
+  },
+  {
+    category: "IoT & perangkat",
+    tools: ["C++", "ESP32", "Arduino IDE", "Blynk", "Telegram Bot API"],
+  },
+  {
+    category: "Keamanan & dokumen",
+    tools: ["RSA 2048-bit", "SHA3-512", "FPDI", "QR Code"],
+  },
+];
+
+const socialLinks = [
+  {
+    label: "GitHub",
+    detail: "HanifRoi",
+    href: "https://github.com/HanifRoi/",
+  },
+  {
+    label: "LinkedIn",
+    detail: "Hanif Roihan",
+    href: "https://www.linkedin.com/in/hanif-roihan-30756437a/",
+  },
+  {
+    label: "Instagram",
+    detail: "@roi.hanifroihan",
+    href: "https://www.instagram.com/roi.hanifroihan/",
+  },
+  {
+    label: "Facebook",
+    detail: "Hanif Roihan",
+    href: "https://www.facebook.com/hanifroihannn/",
+  },
+  {
+    label: "Email",
+    detail: "roi.hanifroihan@gmail.com",
+    href: "mailto:roi.hanifroihan@gmail.com",
+    external: false,
+  },
+];
+
 function App() {
   return (
     <div className="overflow-hidden">
@@ -265,10 +314,10 @@ function App() {
                 Jelajahi karya <span aria-hidden="true">↘</span>
               </a>
               <a
-                className="inline-flex min-h-12 items-center px-3 text-sm font-bold text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-orange"
+                className="inline-flex min-h-12 items-center gap-3 border border-ink bg-orange px-5 text-sm font-bold text-ink shadow-[3px_3px_0_0_#18201d] transition duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                 href="#contact"
               >
-                Hubungi saya
+                Hubungi saya <span aria-hidden="true">↗</span>
               </a>
               <a
                 className="inline-flex min-h-12 items-center gap-3 border border-ink bg-lime px-5 text-sm font-bold text-ink shadow-[3px_3px_0_0_#18201d] transition duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
@@ -531,9 +580,102 @@ function App() {
             </ol>
           </div>
         </section>
+
+        <section
+          className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-16 lg:py-24"
+          id="toolkit"
+        >
+          <div>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
+              04 / Toolkit
+            </p>
+            <h2 className="max-w-md font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
+              Alat untuk mewujudkan ide.
+            </h2>
+            <p className="mt-5 max-w-sm text-sm leading-6 text-muted sm:text-base sm:leading-7">
+              Teknologi yang pernah saya gunakan dalam proyek, karya akademik,
+              dan proses belajar.
+            </p>
+          </div>
+
+          <div className="divide-y divide-line border-y border-line">
+            {toolGroups.map((group, index) => (
+              <div
+                className="grid gap-3 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6 sm:py-6"
+                key={group.category}
+              >
+                <p className="flex items-start gap-3 text-xs font-bold uppercase tracking-widest text-muted">
+                  <span className="font-mono text-orange">
+                    0{index + 1}
+                  </span>
+                  {group.category}
+                </p>
+                <ul className="flex flex-wrap gap-x-2 gap-y-2">
+                  {group.tools.map((tool) => (
+                    <li
+                      className="border border-line bg-white px-3 py-2 text-xs font-semibold text-ink sm:text-sm"
+                      key={tool}
+                    >
+                      {tool}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="border-y border-line bg-ink text-paper" id="contact">
+          <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-16 lg:py-24">
+            <div>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-lime">
+                05 / Connect
+              </p>
+              <h2 className="max-w-md font-display text-4xl font-medium leading-tight sm:text-5xl">
+                Ada ide atau peluang menarik?
+              </h2>
+              <a
+                className="mt-7 inline-flex min-h-12 items-center gap-3 border border-lime bg-lime px-5 text-sm font-bold text-ink transition-colors hover:bg-transparent hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                href="mailto:roi.hanifroihan@gmail.com"
+              >
+                Kirim email <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <nav aria-label="Media sosial dan kontak">
+              <ul className="divide-y divide-white/20 border-y border-white/20">
+                {socialLinks.map((social, index) => (
+                  <li key={social.label}>
+                    <a
+                      className="group flex min-h-16 items-center justify-between gap-4 py-3 transition-colors hover:text-lime sm:min-h-18"
+                      href={social.href}
+                      rel={social.external === false ? undefined : "noreferrer"}
+                      target={social.external === false ? undefined : "_blank"}
+                    >
+                      <span className="flex min-w-0 items-center gap-4 sm:gap-6">
+                        <span className="font-mono text-xs text-lime">
+                          0{index + 1}
+                        </span>
+                        <span className="font-display text-lg font-semibold sm:text-xl">
+                          {social.label}
+                        </span>
+                      </span>
+                      <span className="flex min-w-0 items-center gap-3 text-right text-xs text-white/60 transition-colors group-hover:text-lime sm:text-sm">
+                        <span className="truncate">{social.detail}</span>
+                        <span aria-hidden="true" className="shrink-0 text-base">
+                          ↗
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+        </section>
       </main>
 
-      <footer className="border-t border-line" id="contact">
+      <footer className="border-t border-line">
         <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
           <p className="font-display font-semibold text-ink">Mari terhubung.</p>
           <p>Hanif Roihan · Portofolio 2026</p>
