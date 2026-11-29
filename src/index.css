@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-paper: #f4f6f1;
+  --color-paper: #f4f5f0;
   --color-ink: #18201d;
   --color-muted: #68716b;
   --color-line: #dce1da;
-  --color-lime: #d8ff68;
-  --color-orange: #fa7554;
+  --color-cobalt: #2563eb;
+  --color-signal: #facc15;
   --font-sans: 'Manrope', sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
 }
@@ -33,7 +33,11 @@ body {
   min-height: 100svh;
 }
 
+section[id] {
+  scroll-margin-top: 7rem;
+}
+
 ::selection {
   color: var(--color-ink);
-  background: var(--color-lime);
+  background: var(--color-signal);
 }
