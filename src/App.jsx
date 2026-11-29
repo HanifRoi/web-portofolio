@@ -386,7 +386,7 @@ function App() {
           </nav>
           <a
             aria-current={activeSection === "contact" ? "location" : undefined}
-            className={`${actionLinkClass} ${actionLinkVariants.cobalt} hidden min-h-12 shrink-0 px-5 text-sm lg:inline-flex`}
+            className={`inline-flex ${actionLinkClass} ${actionLinkVariants.cobalt} min-h-10 shrink-0 px-3 text-xs lg:min-h-12 lg:px-5 lg:text-sm`}
             href="#contact"
           >
             Hubungi saya <span aria-hidden="true">↗</span>
@@ -447,7 +447,7 @@ function App() {
                 Jelajahi Proyek <span aria-hidden="true">↘</span>
               </a>
               <a
-                className={`inline-flex ${actionLinkClass} ${actionLinkVariants.cobalt} min-h-12 px-5 text-sm`}
+                className={`hidden ${actionLinkClass} ${actionLinkVariants.cobalt} min-h-12 px-5 text-sm sm:inline-flex`}
                 href="#contact"
               >
                 Hubungi saya <span aria-hidden="true">↗</span>
