@@ -4,6 +4,86 @@ const navigation = [
   { label: 'Kontak', href: '#contact' },
 ]
 
+const projects = [
+  {
+    number: '01',
+    category: 'Tugas akhir · Aplikasi web',
+    title: 'CAZHSECURE',
+    subtitle: 'Sistem verifikasi e-sertifikat berbasis kriptografi',
+    description:
+      'Sistem informasi terpusat untuk menerbitkan, mengelola, dan memverifikasi keaslian e-sertifikat. Tanda tangan digital RSA 2048-bit dan hashing SHA3-512 membantu mendeteksi perubahan pada dokumen PDF.',
+    cover: {
+      src: '/images/cazhsecure-1.png',
+      alt: 'Dashboard admin CAZHSECURE dengan statistik e-sertifikat dan status kriptografi',
+      caption: 'Dashboard admin CAZHSECURE',
+      fit: 'contain',
+    },
+    verificationScreenshots: [
+      {
+        src: '/images/cazhsecure-7.png',
+        alt: 'CAZHSECURE menyatakan dokumen sertifikat asli valid',
+        label: 'Dokumen asli · valid',
+      },
+      {
+        src: '/images/cazhsecure-8.png',
+        alt: 'CAZHSECURE mendeteksi dokumen sertifikat yang telah dimanipulasi',
+        label: 'Dokumen diubah · ditolak',
+      },
+    ],
+    stack: [
+      'Laravel 12',
+      'PHP 8.2',
+      'MySQL',
+      'Tailwind CSS',
+      'Chart.js',
+      'SweetAlert2',
+      'phpseclib3',
+      'FPDI',
+      'SimpleSoftwareIO/QrCode',
+    ],
+    results: [
+      { value: '100%', label: 'akurasi verifikasi · 20 dokumen' },
+      { value: '0,216 dtk', label: 'rata-rata penandatanganan' },
+      { value: '51,56%', label: 'sensitivitas hash' },
+    ],
+    resultsTitle: 'Hasil pengujian skripsi',
+    repository: 'https://github.com/HanifRoi/sertifikat-secure',
+  },
+  {
+    number: '02',
+    category: 'Capstone · Kelompok 6',
+    title: 'Smart Trash Bin IoT',
+    subtitle: 'Tempat sampah pintar dengan pemilahan otomatis',
+    description:
+      'Prototipe berbasis ESP32 yang memilah sampah logam dan non-logam secara otomatis. Sensor ultrasonik memantau kapasitas kompartemen; status dikirim ke Blynk dan peringatan Telegram dikirim saat tong mencapai 90%.',
+    cover: {
+      src: '/images/smart-trash-bin.jpeg',
+      alt: 'Prototipe Smart Trash Bin dengan kompartemen pemilah sampah logam dan non-logam',
+      caption: 'Prototipe pemilah sampah otomatis',
+      fit: 'cover',
+    },
+    verificationScreenshots: [],
+    stack: [
+      'ESP32',
+      'C++',
+      'Arduino IDE',
+      'Blynk',
+      'Telegram Bot API',
+      'Sensor IR',
+      'Proximity induktif',
+      'HC-SR04',
+      'Servo SG90',
+      'LCD 16×2 I2C',
+    ],
+    results: [
+      { value: '13', label: 'jenis objek diuji' },
+      { value: '90%', label: 'ambang notifikasi penuh' },
+    ],
+    resultsTitle: 'Pengujian sistem',
+    repository: 'https://github.com/HanifRoi/IOT-PemilahDanNotifSampah',
+  },
+]
+
 function App() {
   return (
     <div className="overflow-hidden">
@@ -116,19 +196,128 @@ function App() {
           </div>
         </section>
 
-        <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-24" id="projects">
-          <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
-              Langkah berikutnya
+        <section className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24" id="projects">
+          <div className="mb-10 flex flex-col gap-5 border-b border-line pb-7 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
+                02 / Karya pilihan
+              </p>
+              <h2 className="font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
+                Dari ide, menjadi sesuatu.
+              </h2>
+            </div>
+            <p className="max-w-md text-sm leading-6 text-muted sm:text-base">
+              Proyek pilihan yang menunjukkan cara saya berpikir, membangun,
+              dan belajar.
             </p>
-            <h2 className="font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
-              Ide yang tumbuh menjadi sesuatu yang bisa digunakan.
-            </h2>
           </div>
-          <p className="max-w-md text-base leading-7 text-muted">
-            Saya senang membagikan proyek, keputusan teknis di baliknya, dan
-            hal-hal baru yang saya pelajari selama proses membangun.
-          </p>
+
+          <div className="space-y-8">
+            {projects.map((project) => (
+              <article className="min-w-0" key={project.number}>
+                <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
+                  <div className="min-w-0">
+                    <figure className="overflow-hidden border border-line bg-[#eef0f4]">
+                      <img
+                        alt={project.cover.alt}
+                        className={`w-full ${project.cover.fit === 'cover' ? 'aspect-[1.4] object-cover object-center sm:aspect-[1.65]' : 'aspect-[1.65] object-contain'}`}
+                        loading="lazy"
+                        src={project.cover.src}
+                      />
+                      <figcaption className="flex items-center justify-between gap-4 border-t border-line bg-white px-4 py-3 text-xs font-medium text-muted sm:px-5">
+                        <span>{project.cover.caption}</span>
+                        <span className="font-mono">01 / 0{project.verificationScreenshots.length + 1}</span>
+                      </figcaption>
+                    </figure>
+
+                    {project.verificationScreenshots.length > 0 && (
+                      <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4">
+                        {project.verificationScreenshots.map((screenshot, index) => (
+                          <figure className="min-w-0" key={screenshot.src}>
+                            <div className="overflow-hidden border border-line bg-white">
+                              <img
+                                alt={screenshot.alt}
+                                className="aspect-[1.5] w-full object-cover object-top"
+                                loading="lazy"
+                                src={screenshot.src}
+                              />
+                            </div>
+                            <figcaption className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold text-muted sm:text-xs">
+                              <span>{screenshot.label}</span>
+                              <span className="font-mono">0{index + 2} / 03</span>
+                            </figcaption>
+                          </figure>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+
+                  <div className="flex min-w-0 flex-col">
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-orange">
+                        {project.category}
+                      </p>
+                      <span className="font-mono text-xs text-muted">
+                        {project.number} / 02
+                      </span>
+                    </div>
+                    <h3 className="mt-4 font-display text-4xl font-semibold leading-none text-ink sm:text-5xl">
+                      {project.title}
+                    </h3>
+                    <p className="mt-3 font-display text-lg font-medium leading-snug text-muted sm:text-xl">
+                      {project.subtitle}
+                    </p>
+                    <p className="mt-6 text-sm leading-7 text-muted sm:text-base">
+                      {project.description}
+                    </p>
+
+                    <div className="mt-7 border-t border-line pt-5">
+                      <p className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-ink">
+                        {project.resultsTitle}
+                      </p>
+                      <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
+                        {project.results.map((result) => (
+                          <div className="min-w-0" key={result.label}>
+                            <p className="font-display text-2xl font-semibold text-ink sm:text-3xl">
+                              {result.value}
+                            </p>
+                            <p className="mt-1 text-[11px] leading-5 text-muted sm:text-xs">
+                              {result.label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div className="mt-7 border-t border-line pt-5">
+                      <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-ink">
+                        Teknologi
+                      </p>
+                      <ul className="flex flex-wrap gap-2">
+                        {project.stack.map((technology) => (
+                          <li
+                            className="border border-line bg-white px-2.5 py-1.5 text-xs font-medium text-muted"
+                            key={technology}
+                          >
+                            {technology}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <a
+                      className="mt-7 inline-flex min-h-12 w-fit items-center gap-3 bg-ink px-5 text-sm font-bold text-paper transition-colors hover:bg-orange hover:text-ink"
+                      href={project.repository}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
+                      Lihat repository <span aria-hidden="true">↗</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
         </section>
       </main>
 
