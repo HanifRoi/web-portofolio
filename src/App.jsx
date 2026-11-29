@@ -1,3 +1,30 @@
+import { useEffect, useState } from "react";
+import {
+  Atom,
+  Braces,
+  CircuitBoard,
+  Code2,
+  Cpu,
+  Database,
+  BriefcaseBusiness,
+  Fingerprint,
+  KeyRound,
+  Layers2,
+  LayoutGrid,
+  Mail,
+  Palette,
+  QrCode,
+  Radio,
+  Send,
+  FileStack,
+  Wrench,
+} from "lucide-react";
+import {
+  SiFacebook,
+  SiGithub,
+  SiInstagram,
+} from "@icons-pack/react-simple-icons";
+
 const navigation = [
   { label: "Tentang", href: "#about" },
   { label: "Proyek", href: "#projects" },
@@ -238,54 +265,155 @@ const socialLinks = [
     label: "GitHub",
     detail: "HanifRoi",
     href: "https://github.com/HanifRoi/",
+    icon: SiGithub,
   },
   {
     label: "LinkedIn",
     detail: "Hanif Roihan",
     href: "https://www.linkedin.com/in/hanif-roihan-30756437a/",
+    icon: BriefcaseBusiness,
   },
   {
     label: "Instagram",
     detail: "@roi.hanifroihan",
     href: "https://www.instagram.com/roi.hanifroihan/",
+    icon: SiInstagram,
   },
   {
     label: "Facebook",
     detail: "Hanif Roihan",
     href: "https://www.facebook.com/hanifroihannn/",
+    icon: SiFacebook,
   },
   {
     label: "Email",
     detail: "roi.hanifroihan@gmail.com",
     href: "mailto:roi.hanifroihan@gmail.com",
     external: false,
+    icon: Mail,
   },
 ];
 
+const toolIcons = {
+  React: Atom,
+  "Tailwind CSS": Palette,
+  Laravel: Layers2,
+  PHP: Braces,
+  WordPress: LayoutGrid,
+  MySQL: Database,
+  "C++": Code2,
+  ESP32: Cpu,
+  "Arduino IDE": CircuitBoard,
+  Blynk: Radio,
+  "Telegram Bot API": Send,
+  "RSA 2048-bit": KeyRound,
+  "SHA3-512": Fingerprint,
+  FPDI: FileStack,
+  "QR Code": QrCode,
+};
+
+const actionLinkClass =
+  "items-center justify-center gap-3 border border-ink font-bold text-ink shadow-[2px_2px_0_0_#18201d] transition duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt";
+
+const actionLinkVariants = {
+  paper: "bg-paper hover:bg-signal",
+  cobalt: "bg-cobalt text-white hover:bg-signal hover:text-ink",
+  signal: "bg-signal hover:bg-cobalt hover:text-white",
+};
+
 function App() {
+  const [activeSection, setActiveSection] = useState("");
+
+  useEffect(() => {
+    const sections = navigation
+      .map((item) => document.querySelector(item.href))
+      .filter(Boolean);
+
+    const updateActiveSection = () => {
+      const marker = window.innerHeight * 0.32;
+      const currentSection = sections.reduce((activeId, section) => {
+        return section.getBoundingClientRect().top <= marker
+          ? section.id
+          : activeId;
+      }, "");
+
+      setActiveSection((previousSection) =>
+        previousSection === currentSection ? previousSection : currentSection,
+      );
+    };
+
+    updateActiveSection();
+    window.addEventListener("scroll", updateActiveSection, { passive: true });
+    window.addEventListener("resize", updateActiveSection);
+
+    return () => {
+      window.removeEventListener("scroll", updateActiveSection);
+      window.removeEventListener("resize", updateActiveSection);
+    };
+  }, []);
+
   return (
-    <div className="overflow-hidden">
-      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 sm:px-10 lg:px-16">
-        <a
-          className="font-display text-sm font-bold uppercase tracking-[0.12em] text-ink"
-          href="#home"
-          aria-label="Kembali ke beranda"
-        >
-          HANIF ROIHAN<span className="text-orange">.</span>
-        </a>
+    <div className="overflow-x-clip">
+      <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-md">
+        <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-5 px-6 py-4 sm:px-10 lg:px-16">
+          <a
+            className="shrink-0 font-display text-sm font-bold uppercase tracking-[0.12em] text-ink"
+            href="#home"
+            aria-label="Kembali ke beranda"
+          >
+            HANIF ROIHAN<span className="text-cobalt">.</span>
+          </a>
+          <nav
+            aria-label="Navigasi utama"
+            className="hidden items-center gap-5 lg:flex xl:gap-8"
+          >
+            {navigation
+              .filter((item) => item.href !== "#contact")
+              .map((item) => {
+                const isActive = activeSection === item.href.slice(1);
+
+                return (
+                  <a
+                    aria-current={isActive ? "location" : undefined}
+                    className={`group relative py-2 text-sm font-semibold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:content-[''] ${isActive ? "text-ink after:scale-x-100 after:bg-cobalt" : "text-muted after:scale-x-0 after:bg-ink hover:text-ink hover:after:scale-x-100"}`}
+                    href={item.href}
+                    key={item.href}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+          </nav>
+          <a
+            aria-current={activeSection === "contact" ? "location" : undefined}
+            className={`${actionLinkClass} ${actionLinkVariants.cobalt} hidden min-h-12 shrink-0 px-5 text-sm lg:inline-flex`}
+            href="#contact"
+          >
+            Hubungi saya <span aria-hidden="true">↗</span>
+          </a>
+        </div>
         <nav
-          aria-label="Navigasi utama"
-          className="flex items-center gap-5 sm:gap-9"
+          aria-label="Navigasi ringkas"
+          className="border-t border-line/80 lg:hidden"
         >
-          {navigation.map((item) => (
-            <a
-              className="text-xs font-semibold text-muted transition-colors hover:text-ink sm:text-sm"
-              href={item.href}
-              key={item.href}
-            >
-              {item.label}
-            </a>
-          ))}
+          <div className="mx-auto flex w-full max-w-7xl gap-6 overflow-x-auto px-6 py-2.5 sm:px-10 scrollbar-none">
+            {navigation
+              .filter((item) => item.href !== "#contact")
+              .map((item) => {
+                const isActive = activeSection === item.href.slice(1);
+
+                return (
+                  <a
+                    aria-current={isActive ? "location" : undefined}
+                    className={`group relative shrink-0 py-2 text-xs font-semibold transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-px after:origin-left after:transition-transform after:content-[''] ${isActive ? "text-ink after:scale-x-100 after:bg-cobalt" : "text-muted after:scale-x-0 after:bg-ink hover:text-ink hover:after:scale-x-100"}`}
+                    href={item.href}
+                    key={item.href}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+          </div>
         </nav>
       </header>
 
@@ -296,11 +424,16 @@ function App() {
         >
           <div className="relative z-10">
             <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-muted">
-              <span className="h-2 w-2 rounded-full bg-orange" />
+              <span className="h-2 w-2 rounded-full bg-cobalt" />
               Fresh graduate ilmu komputer
             </p>
-            <h1 className="max-w-3xl font-display text-6xl font-semibold leading-[0.98] text-ink sm:text-7xl lg:text-8xl">
-              Halo, saya <span className="text-muted">Hanif Roihan.</span>
+            <h1 className="max-w-3xl font-display leading-[0.98]">
+              <span className="block text-4xl font-medium text-muted sm:text-5xl lg:text-6xl">
+                Hai, saya
+              </span>
+              <span className="mt-2 block text-5xl font-bold text-ink sm:text-6xl lg:text-7xl">
+                Hanif Roihan.
+              </span>
             </h1>
             <p className="mt-8 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
               Saya tertarik mengubah ide menjadi produk digital yang berguna,
@@ -308,19 +441,19 @@ function App() {
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <a
-                className="inline-flex min-h-12 items-center gap-3 bg-ink px-5 text-sm font-bold text-paper transition-colors hover:bg-orange hover:text-ink"
+                className={`inline-flex ${actionLinkClass} ${actionLinkVariants.paper} min-h-12 px-5 text-sm`}
                 href="#projects"
               >
-                Jelajahi karya <span aria-hidden="true">↘</span>
+                Jelajahi Proyek <span aria-hidden="true">↘</span>
               </a>
               <a
-                className="inline-flex min-h-12 items-center gap-3 border border-ink bg-orange px-5 text-sm font-bold text-ink shadow-[3px_3px_0_0_#18201d] transition duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                className={`inline-flex ${actionLinkClass} ${actionLinkVariants.cobalt} min-h-12 px-5 text-sm`}
                 href="#contact"
               >
                 Hubungi saya <span aria-hidden="true">↗</span>
               </a>
               <a
-                className="inline-flex min-h-12 items-center gap-3 border border-ink bg-lime px-5 text-sm font-bold text-ink shadow-[3px_3px_0_0_#18201d] transition duration-200 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+                className={`inline-flex ${actionLinkClass} ${actionLinkVariants.signal} min-h-12 px-5 text-sm`}
                 download="CV_Hanif_Roihan.pdf"
                 href="/CV_Hanif_Roihan.pdf"
               >
@@ -337,41 +470,27 @@ function App() {
             </div>
           </div>
 
-          <div
-            aria-label="Ilustrasi tipografi portofolio ilmu komputer"
-            className="relative min-h-95 overflow-hidden bg-lime p-7 sm:min-h-117.5 sm:p-10 lg:min-h-135"
-            role="img"
-          >
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#18201d_1px,transparent_1px),linear-gradient(to_bottom,#18201d_1px,transparent_1px)] bg-size-[32px_32px] opacity-20" />
-            <div className="relative flex h-full min-h-81.5 flex-col justify-between sm:min-h-97.5 lg:min-h-115">
-              <div className="flex items-start justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink sm:text-xs">
-                <span>CS / 2026</span>
-                <span>Indonesia</span>
-              </div>
-              <div className="relative py-8">
-                <span className="absolute -left-2 -top-8 font-display text-[clamp(7rem,20vw,15rem)] font-bold leading-none text-ink sm:-left-4 sm:-top-12">
-                  01
-                </span>
-                <span className="relative ml-24 mt-16 inline-block border border-ink bg-paper px-4 py-3 font-mono text-xs font-semibold uppercase leading-relaxed text-ink sm:ml-40 sm:mt-20 sm:px-5 sm:text-sm">
-                  Belajar terus.
-                  <br />
-                  Membangun nyata.
-                </span>
-              </div>
-              <div className="flex items-end justify-between border-t border-ink/30 pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
-                <span>Ruang untuk ide berikutnya</span>
-                <span aria-hidden="true" className="text-xl">
-                  ↗
-                </span>
-              </div>
-            </div>
-            <span className="absolute -right-3 top-1/3 h-16 w-16 rounded-full border-10 border-orange sm:-right-5 sm:h-24 sm:w-24 sm:border-14" />
-          </div>
+          <figure className="overflow-hidden border border-line bg-white">
+            <img
+              alt="Hanif Roihan berdiri dengan tangan terlipat"
+              className="aspect-4/5 w-full object-cover object-center"
+              fetchPriority="high"
+              height="650"
+              src="/images/hanif-roihan.png"
+              width="823"
+            />
+            <figcaption className="flex items-center justify-between gap-4 border-t border-line px-4 py-3 text-xs font-semibold text-muted sm:px-5">
+              <span>Hanif Roihan</span>
+              <span className="font-mono uppercase tracking-[0.08em]">
+                Web Developer · 2026
+              </span>
+            </figcaption>
+          </figure>
         </section>
 
         <section className="border-y border-line bg-white/50" id="about">
           <div className="mx-auto grid w-full max-w-7xl gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:px-16 lg:py-24">
-            <p className="text-xs font-bold uppercase tracking-[0.14em] text-orange">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
               Sedikit tentang saya
             </p>
             <div>
@@ -395,7 +514,7 @@ function App() {
         >
           <div className="mb-10 flex flex-col gap-5 border-b border-line pb-7 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
                 02 / Karya pilihan
               </p>
               <h2 className="font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
@@ -408,9 +527,12 @@ function App() {
             </p>
           </div>
 
-          <div className="space-y-8">
+          <div className="divide-y-2 divide-ink/25">
             {projects.map((project) => (
-              <article className="min-w-0" key={project.number}>
+              <article
+                className="min-w-0 py-10 first:pt-0 last:pb-0 sm:py-14"
+                key={project.number}
+              >
                 <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
                   <div className="min-w-0">
                     <figure className="overflow-hidden border border-line bg-[#eef0f4]">
@@ -456,7 +578,7 @@ function App() {
 
                   <div className="flex min-w-0 flex-col">
                     <div className="flex flex-wrap items-center justify-between gap-3">
-                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-orange">
+                      <p className="text-xs font-bold uppercase tracking-[0.12em] text-cobalt">
                         {project.category}
                       </p>
                       <span className="font-mono text-xs text-muted">
@@ -508,7 +630,7 @@ function App() {
                     </div>
 
                     <a
-                      className="mt-7 inline-flex min-h-12 w-fit items-center gap-3 bg-ink px-5 text-sm font-bold text-paper transition-colors hover:bg-orange hover:text-ink"
+                      className={`inline-flex ${actionLinkClass} ${actionLinkVariants.paper} mt-7 min-h-12 w-fit px-5 text-sm`}
                       href={project.repository}
                       rel="noreferrer"
                       target="_blank"
@@ -525,7 +647,7 @@ function App() {
         <section className="border-y border-line bg-white/50" id="certificates">
           <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:px-16 lg:py-24">
             <div className="lg:sticky lg:top-10 lg:self-start">
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
                 03 / Sertifikat & pengakuan
               </p>
               <h2 className="max-w-md font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
@@ -536,12 +658,12 @@ function App() {
                 perjalanan akademik dan profesional saya.
               </p>
               <a
-                className="mt-7 inline-flex min-h-11 items-center gap-3 border-b border-ink pb-1 text-sm font-bold text-ink transition-colors hover:border-orange hover:text-orange"
+                className={`inline-flex ${actionLinkClass} ${actionLinkVariants.signal} mt-7 min-h-11 px-4 text-sm`}
                 href="https://github.com/HanifRoi/my-certificates"
                 rel="noreferrer"
                 target="_blank"
               >
-                Arsip semua dokumen <span aria-hidden="true">↗</span>
+                Buka arsip sertifikat <span aria-hidden="true">↗</span>
               </a>
             </div>
 
@@ -556,7 +678,7 @@ function App() {
                     {String(index + 1).padStart(2, "0")}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-orange sm:text-xs">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-cobalt sm:text-xs">
                       {certificate.type}
                     </p>
                     <h3 className="mt-1 font-display text-lg font-semibold leading-snug text-ink sm:text-xl">
@@ -568,7 +690,7 @@ function App() {
                   </div>
                   <a
                     aria-label={`Lihat dokumen: ${certificate.title}`}
-                    className="inline-flex min-h-10 w-fit items-center gap-2 border border-line bg-white px-3 text-xs font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange sm:justify-self-end"
+                    className="inline-flex min-h-10 w-fit items-center gap-2 border border-line bg-white px-3 text-xs font-bold text-ink transition-colors hover:border-cobalt hover:bg-cobalt hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt sm:justify-self-end"
                     href={certificateUrl(certificate.file)}
                     rel="noreferrer"
                     target="_blank"
@@ -586,7 +708,7 @@ function App() {
           id="toolkit"
         >
           <div>
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
               04 / Toolkit
             </p>
             <h2 className="max-w-md font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
@@ -605,20 +727,30 @@ function App() {
                 key={group.category}
               >
                 <p className="flex items-start gap-3 text-xs font-bold uppercase tracking-widest text-muted">
-                  <span className="font-mono text-orange">
+                  <span className="font-mono text-cobalt">
                     0{index + 1}
                   </span>
                   {group.category}
                 </p>
                 <ul className="flex flex-wrap gap-x-2 gap-y-2">
-                  {group.tools.map((tool) => (
-                    <li
-                      className="border border-line bg-white px-3 py-2 text-xs font-semibold text-ink sm:text-sm"
-                      key={tool}
-                    >
-                      {tool}
-                    </li>
-                  ))}
+                  {group.tools.map((tool) => {
+                    const ToolIcon = toolIcons[tool] || Wrench;
+
+                    return (
+                      <li
+                        className="inline-flex items-center gap-2 border border-line bg-white px-3 py-2 text-xs font-semibold text-ink sm:text-sm"
+                        key={tool}
+                      >
+                        <ToolIcon
+                          aria-hidden="true"
+                          className="text-muted"
+                          size={14}
+                          strokeWidth={1.8}
+                        />
+                        {tool}
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
@@ -628,14 +760,14 @@ function App() {
         <section className="border-y border-line bg-ink text-paper" id="contact">
           <div className="mx-auto grid w-full max-w-7xl gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-16 lg:py-24">
             <div>
-              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-lime">
+              <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-signal">
                 05 / Connect
               </p>
               <h2 className="max-w-md font-display text-4xl font-medium leading-tight sm:text-5xl">
                 Ada ide atau peluang menarik?
               </h2>
               <a
-                className="mt-7 inline-flex min-h-12 items-center gap-3 border border-lime bg-lime px-5 text-sm font-bold text-ink transition-colors hover:bg-transparent hover:text-lime focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime"
+                className="mt-7 inline-flex min-h-12 items-center gap-3 border border-signal bg-signal px-5 text-sm font-bold text-ink transition-colors hover:bg-transparent hover:text-signal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-signal"
                 href="mailto:roi.hanifroihan@gmail.com"
               >
                 Kirim email <span aria-hidden="true">↗</span>
@@ -647,20 +779,26 @@ function App() {
                 {socialLinks.map((social, index) => (
                   <li key={social.label}>
                     <a
-                      className="group flex min-h-16 items-center justify-between gap-4 py-3 transition-colors hover:text-lime sm:min-h-18"
+                      className="group flex min-h-16 items-center justify-between gap-4 py-3 transition-colors hover:text-signal sm:min-h-18"
                       href={social.href}
                       rel={social.external === false ? undefined : "noreferrer"}
                       target={social.external === false ? undefined : "_blank"}
                     >
                       <span className="flex min-w-0 items-center gap-4 sm:gap-6">
-                        <span className="font-mono text-xs text-lime">
+                        <span className="font-mono text-xs text-signal">
                           0{index + 1}
                         </span>
+                        <social.icon
+                          aria-hidden="true"
+                          className="shrink-0 text-signal"
+                          size={18}
+                          strokeWidth={1.8}
+                        />
                         <span className="font-display text-lg font-semibold sm:text-xl">
                           {social.label}
                         </span>
                       </span>
-                      <span className="flex min-w-0 items-center gap-3 text-right text-xs text-white/60 transition-colors group-hover:text-lime sm:text-sm">
+                      <span className="flex min-w-0 items-center gap-3 text-right text-xs text-white/60 transition-colors group-hover:text-signal sm:text-sm">
                         <span className="truncate">{social.detail}</span>
                         <span aria-hidden="true" className="shrink-0 text-base">
                           ↗
@@ -676,9 +814,25 @@ function App() {
       </main>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
-          <p className="font-display font-semibold text-ink">Mari terhubung.</p>
-          <p>Hanif Roihan · Portofolio 2026</p>
+        <div className="mx-auto grid w-full max-w-7xl gap-5 px-6 py-8 sm:grid-cols-[1fr_auto] sm:items-center sm:px-10 lg:px-16">
+          <div>
+            <p className="font-display text-sm font-semibold text-ink">
+              Terbuka untuk peluang kerja dan kolaborasi.
+            </p>
+            <p className="mt-1 text-xs leading-5 text-muted">
+              Untuk membahas posisi, proyek, atau kerja sama, kirim email ke{" "}
+              <a
+                className="font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-cobalt"
+                href="mailto:roi.hanifroihan@gmail.com"
+              >
+                roi.hanifroihan@gmail.com
+              </a>
+              .
+            </p>
+          </div>
+          <p className="text-xs text-muted sm:text-right">
+            © 2026 Hanif Roihan · Portofolio
+          </p>
         </div>
       </footer>
     </div>
