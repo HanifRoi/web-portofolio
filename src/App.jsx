@@ -1,8 +1,8 @@
 const navigation = [
-  { label: 'Tentang', href: '#about' },
-  { label: 'Proyek', href: '#projects' },
-  { label: 'Kontak', href: '#contact' },
-]
+  { label: "Tentang", href: "#about" },
+  { label: "Proyek", href: "#projects" },
+  { label: "Kontak", href: "#contact" },
+];
 
 function App() {
   return (
@@ -15,7 +15,10 @@ function App() {
         >
           HANIF ROIHAN<span className="text-orange">.</span>
         </a>
-        <nav aria-label="Navigasi utama" className="flex items-center gap-5 sm:gap-9">
+        <nav
+          aria-label="Navigasi utama"
+          className="flex items-center gap-5 sm:gap-9"
+        >
           {navigation.map((item) => (
             <a
               className="text-xs font-semibold text-muted transition-colors hover:text-ink sm:text-sm"
@@ -89,7 +92,9 @@ function App() {
               </div>
               <div className="flex items-end justify-between border-t border-ink/30 pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
                 <span>Ruang untuk ide berikutnya</span>
-                <span aria-hidden="true" className="text-xl">↗</span>
+                <span aria-hidden="true" className="text-xl">
+                  ↗
+                </span>
               </div>
             </div>
             <span className="absolute -right-3 top-1/3 h-16 w-16 rounded-full border-10 border-orange sm:-right-5 sm:h-24 sm:w-24 sm:border-14" />
@@ -116,7 +121,10 @@ function App() {
           </div>
         </section>
 
-        <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-24" id="projects">
+        <section
+          className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-24"
+          id="projects"
+        >
           <div>
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
               Langkah berikutnya
@@ -139,7 +147,7 @@ function App() {
         </div>
       </footer>
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
