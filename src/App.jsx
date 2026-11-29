@@ -1,121 +1,144 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+const navigation = [
+  { label: 'Tentang', href: '#about' },
+  { label: 'Proyek', href: '#projects' },
+  { label: 'Kontak', href: '#contact' },
+]
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+    <div className="overflow-hidden">
+      <header className="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-6 sm:px-10 lg:px-16">
+        <a
+          className="font-display text-sm font-bold uppercase tracking-[0.12em] text-ink"
+          href="#home"
+          aria-label="Kembali ke beranda"
         >
-          Count is {count}
-        </button>
-      </section>
+          HANIF ROIHAN<span className="text-orange">.</span>
+        </a>
+        <nav aria-label="Navigasi utama" className="flex items-center gap-5 sm:gap-9">
+          {navigation.map((item) => (
+            <a
+              className="text-xs font-semibold text-muted transition-colors hover:text-ink sm:text-sm"
+              href={item.href}
+              key={item.href}
+            >
+              {item.label}
+            </a>
+          ))}
+        </nav>
+      </header>
 
-      <div className="ticks"></div>
+      <main>
+        <section
+          className="mx-auto grid min-h-[min(760px,calc(100svh-80px))] w-full max-w-7xl items-center gap-12 px-6 pb-20 pt-10 sm:px-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:px-16 lg:pb-28 lg:pt-4"
+          id="home"
+        >
+          <div className="relative z-10">
+            <p className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-muted">
+              <span className="h-2 w-2 rounded-full bg-orange" />
+              Fresh graduate ilmu komputer
+            </p>
+            <h1 className="max-w-3xl font-display text-6xl font-semibold leading-[0.98] text-ink sm:text-7xl lg:text-8xl">
+              Halo, saya <span className="text-muted">Hanif Roihan.</span>
+            </h1>
+            <p className="mt-8 max-w-xl text-base leading-7 text-muted sm:text-lg sm:leading-8">
+              Saya tertarik mengubah ide menjadi produk digital yang berguna,
+              mudah dipahami, dan dibuat dengan perhatian pada detail.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-4">
+              <a
+                className="inline-flex min-h-12 items-center gap-3 bg-ink px-5 text-sm font-bold text-paper transition-colors hover:bg-orange hover:text-ink"
+                href="#projects"
+              >
+                Jelajahi karya <span aria-hidden="true">↘</span>
+              </a>
+              <a
+                className="inline-flex min-h-12 items-center px-3 text-sm font-bold text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-orange"
+                href="#contact"
+              >
+                Hubungi saya
+              </a>
+            </div>
+            <div className="mt-14 flex items-center gap-4 border-t border-line pt-5 text-xs font-semibold uppercase tracking-widest text-muted sm:mt-20">
+              <span className="text-ink">01</span>
+              <span className="h-px w-10 bg-line" />
+              <span>Portofolio · 2026</span>
+            </div>
+          </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+          <div
+            aria-label="Ilustrasi tipografi portofolio ilmu komputer"
+            className="relative min-h-95 overflow-hidden bg-lime p-7 sm:min-h-117.5 sm:p-10 lg:min-h-135"
+            role="img"
+          >
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#18201d_1px,transparent_1px),linear-gradient(to_bottom,#18201d_1px,transparent_1px)] bg-size-[32px_32px] opacity-20" />
+            <div className="relative flex h-full min-h-81.5 flex-col justify-between sm:min-h-97.5 lg:min-h-115">
+              <div className="flex items-start justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-ink sm:text-xs">
+                <span>CS / 2026</span>
+                <span>Indonesia</span>
+              </div>
+              <div className="relative py-8">
+                <span className="absolute -left-2 -top-8 font-display text-[clamp(7rem,20vw,15rem)] font-bold leading-none text-ink sm:-left-4 sm:-top-12">
+                  01
+                </span>
+                <span className="relative ml-24 mt-16 inline-block border border-ink bg-paper px-4 py-3 font-mono text-xs font-semibold uppercase leading-relaxed text-ink sm:ml-40 sm:mt-20 sm:px-5 sm:text-sm">
+                  Belajar terus.
+                  <br />
+                  Membangun nyata.
+                </span>
+              </div>
+              <div className="flex items-end justify-between border-t border-ink/30 pt-4 text-xs font-semibold uppercase tracking-[0.12em] text-ink">
+                <span>Ruang untuk ide berikutnya</span>
+                <span aria-hidden="true" className="text-xl">↗</span>
+              </div>
+            </div>
+            <span className="absolute -right-3 top-1/3 h-16 w-16 rounded-full border-10 border-orange sm:-right-5 sm:h-24 sm:w-24 sm:border-14" />
+          </div>
+        </section>
+
+        <section className="border-y border-line bg-white/50" id="about">
+          <div className="mx-auto grid w-full max-w-7xl gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16 lg:px-16 lg:py-24">
+            <p className="text-xs font-bold uppercase tracking-[0.14em] text-orange">
+              Sedikit tentang saya
+            </p>
+            <div>
+              <h2 className="max-w-3xl font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
+                Rasa ingin tahu membawa saya dari baris kode ke solusi yang
+                benar-benar dipakai orang.
+              </h2>
+              <p className="mt-6 max-w-2xl text-base leading-7 text-muted">
+                Selama kuliah dan mengerjakan proyek, saya belajar mengurai
+                masalah, menguji ide, dan bekerja bersama tim. Saya senang
+                memperluas kemampuan dari fondasi ilmu komputer hingga produk
+                yang dekat dengan kebutuhan penggunanya.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-6 py-16 sm:px-10 sm:py-20 lg:flex-row lg:items-end lg:justify-between lg:px-16 lg:py-24" id="projects">
+          <div>
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-orange">
+              Langkah berikutnya
+            </p>
+            <h2 className="font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
+              Ide yang tumbuh menjadi sesuatu yang bisa digunakan.
+            </h2>
+          </div>
+          <p className="max-w-md text-base leading-7 text-muted">
+            Saya senang membagikan proyek, keputusan teknis di baliknya, dan
+            hal-hal baru yang saya pelajari selama proses membangun.
+          </p>
+        </section>
+      </main>
+
+      <footer className="border-t border-line" id="contact">
+        <div className="mx-auto flex w-full max-w-7xl flex-col gap-5 px-6 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10 lg:px-16">
+          <p className="font-display font-semibold text-ink">Mari terhubung.</p>
+          <p>Hanif Roihan · Portofolio 2026</p>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      </footer>
+    </div>
   )
 }
 
