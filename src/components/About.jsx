@@ -7,14 +7,14 @@ function About() {
         </p>
         <div>
           <h2 className="max-w-3xl font-display text-3xl font-medium leading-tight text-ink sm:text-4xl">
-            Rasa ingin tahu membawa saya dari baris kode ke solusi yang
-            benar-benar dipakai orang.
+            Karya digital yang baik berawal dari rasa ingin tahu dan kemauan
+            untuk terus belajar.
           </h2>
           <p className="mt-6 max-w-2xl text-base leading-7 text-muted">
-            Selama kuliah dan mengerjakan proyek, saya belajar mengurai masalah,
-            menguji ide, dan bekerja bersama tim. Saya senang memperluas
-            kemampuan dari fondasi ilmu komputer hingga produk yang dekat dengan
-            kebutuhan penggunanya.
+            Latar belakang Ilmu Komputer membentuk cara saya mengurai masalah
+            dan mempelajari teknologi baru. Saya tertarik pada pengembangan web,
+            WordPress, serta eksplorasi IoT dan keamanan digital melalui proyek
+            akademik maupun mandiri.
           </p>
         </div>
       </div>
