@@ -1,7 +1,11 @@
 import { Wrench } from "lucide-react";
 import { toolGroups, toolIcons } from "../data/portfolioData";
+import { useLanguage } from "../context/LanguageContext";
 
 function Toolkit() {
+  const { copy } = useLanguage();
+  const text = copy?.toolkit;
+
   return (
     <section
       className="mx-auto grid w-full max-w-7xl gap-12 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20 lg:px-16 lg:py-24"
@@ -9,14 +13,18 @@ function Toolkit() {
     >
       <div>
         <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
-          04 / Toolkit
+          04 / {text?.eyebrow ?? "Toolkit"}
         </p>
         <h2 className="max-w-md font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
-          Alat untuk mewujudkan ide.
+          {text?.heading ?? "Alat untuk mewujudkan ide."}
         </h2>
         <p className="mt-5 max-w-sm text-sm leading-6 text-muted sm:text-base sm:leading-7">
-          Teknologi yang pernah saya gunakan dalam proyek, karya akademik, dan
-          proses belajar.
+          {text?.description ?? (
+            <>
+              Teknologi yang pernah saya gunakan dalam proyek, karya akademik, dan
+              proses belajar.
+            </>
+          )}
         </p>
       </div>
 
@@ -28,7 +36,7 @@ function Toolkit() {
           >
             <p className="flex items-start gap-3 text-xs font-bold uppercase tracking-widest text-muted">
               <span className="font-mono text-cobalt">0{index + 1}</span>
-              {group.category}
+              {text?.categories[index] ?? group.category}
             </p>
             <ul className="flex flex-wrap gap-x-2 gap-y-2">
               {group.tools.map((tool) => {

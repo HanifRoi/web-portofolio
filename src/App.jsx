@@ -8,6 +8,7 @@ import Navbar from "./components/Navbar";
 import Projects from "./components/Projects";
 import Toolkit from "./components/Toolkit";
 import { navigation } from "./data/portfolioData";
+import { LanguageProvider } from "./context/LanguageContext";
 
 function App() {
   const [activeSection, setActiveSection] = useState("");
@@ -41,18 +42,20 @@ function App() {
   }, []);
 
   return (
-    <div className="overflow-x-clip">
-      <Navbar activeSection={activeSection} />
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Certificates />
-        <Toolkit />
-        <Contact />
-      </main>
-      <Footer />
-    </div>
+    <LanguageProvider>
+      <div className="overflow-x-clip">
+        <Navbar activeSection={activeSection} />
+        <main>
+          <Hero />
+          <About />
+          <Projects />
+          <Certificates />
+          <Toolkit />
+          <Contact />
+        </main>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 }
 
