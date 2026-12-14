@@ -169,7 +169,6 @@ export const certificates = [
     issuer: "Ngulik Data",
     date: "Desember 2026",
     file: "sql-101-certificate_Hanif_Roihan.png",
-    verificationUrl: "https://ngulikdata.com/certificates/5VhGeNJQOcho",
   },
   {
     year: "2026",
