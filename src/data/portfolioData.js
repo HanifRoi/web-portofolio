@@ -266,11 +266,11 @@ export const certificateUrl = (file) =>
 export const toolGroups = [
   {
     category: "Pengembangan web",
-    tools: ["React", "Tailwind CSS", "Laravel", "PHP", "WordPress"],
+    tools: ["React", "JavaScript", "Tailwind CSS", "Laravel", "PHP", "WordPress"],
   },
   {
     category: "Data & database",
-    tools: ["MySQL"],
+    tools: ["MySQL", "Oracle"],
   },
   {
     category: "IoT & perangkat",
@@ -318,11 +318,13 @@ export const socialLinks = [
 
 export const toolIcons = {
   React: Atom,
+  JavaScript: Code2,
   "Tailwind CSS": Palette,
   Laravel: Layers2,
   PHP: Braces,
   WordPress: LayoutGrid,
   MySQL: Database,
+  Oracle: Database,
   "C++": Code2,
   ESP32: Cpu,
   "Arduino IDE": CircuitBoard,
