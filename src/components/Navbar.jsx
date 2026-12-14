@@ -32,7 +32,7 @@ function Navbar({ activeSection }) {
 
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-paper/95 backdrop-blur-md">
-      <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto_1fr] items-center gap-3 px-6 py-4 sm:px-10 lg:px-16">
+      <div className="mx-auto grid w-full max-w-7xl grid-cols-[1fr_auto] items-center gap-3 px-6 py-4 sm:px-10 lg:px-16">
         <div className="flex min-w-0 items-center gap-6">
           <a
             className="shrink-0 font-display text-sm font-bold uppercase tracking-[0.12em] text-ink"
@@ -48,40 +48,46 @@ function Navbar({ activeSection }) {
             {sectionLinks.map((item) => (
               <NavigationLink
                 activeSection={activeSection}
-                item={{ ...item, label: labels[item.href.slice(1)] ?? item.label }}
+                item={{
+                  ...item,
+                  label: labels[item.href.slice(1)] ?? item.label,
+                }}
                 key={item.href}
               />
             ))}
           </nav>
         </div>
-        <div
-          aria-label={text?.languageLabel ?? "Pilih bahasa"}
-          className="inline-flex items-center gap-0.5 border border-line bg-white p-0.5"
-          role="group"
-        >
-          {["id", "en"].map((option) => (
-            <button
-              aria-current={language === option ? "true" : undefined}
-              aria-pressed={language === option}
-              className={`min-h-8 min-w-9 px-2 text-[10px] font-bold uppercase transition-colors ${language === option ? "bg-cobalt text-white" : "text-muted hover:bg-paper hover:text-ink"}`}
-              key={option}
-              onClick={() => setLanguage(option)}
-              title={option === "en" ? text?.switchToEnglish : text?.switchToIndonesian}
-              type="button"
-            >
-              {option}
-            </button>
-          ))}
-        </div>
-        <div
-          className="flex justify-self-end"
-        >
+        <div className="flex items-center gap-2 justify-self-end">
+          <div
+            aria-label={text?.languageLabel ?? "Pilih bahasa"}
+            className="inline-flex items-center gap-0.5 border border-line bg-white p-0.5"
+            role="group"
+          >
+            {["id", "en"].map((option) => (
+              <button
+                aria-current={language === option ? "true" : undefined}
+                aria-pressed={language === option}
+                className={`min-h-8 min-w-9 px-2 text-[10px] font-bold uppercase transition-colors ${language === option ? "bg-cobalt text-white" : "text-muted hover:bg-paper hover:text-ink"}`}
+                key={option}
+                onClick={() => setLanguage(option)}
+                title={
+                  option === "en"
+                    ? text?.switchToEnglish
+                    : text?.switchToIndonesian
+                }
+                type="button"
+              >
+                {option}
+              </button>
+            ))}
+          </div>
           <a
             aria-current={activeSection === "contact" ? "location" : undefined}
             className={`${actionLinkClass} ${actionLinkVariants.cobalt} inline-flex min-h-10 shrink-0 px-3 text-xs lg:min-h-12 lg:px-5 lg:text-sm`}
             href="#contact"
           >
-            {text?.contactMe ?? "Hubungi saya"} <span aria-hidden="true">↗</span>
+            {text?.contactMe ?? "Hubungi saya"}{" "}
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -93,7 +99,10 @@ function Navbar({ activeSection }) {
           {sectionLinks.map((item) => (
             <NavigationLink
               activeSection={activeSection}
-                item={{ ...item, label: labels[item.href.slice(1)] ?? item.label }}
+              item={{
+                ...item,
+                label: labels[item.href.slice(1)] ?? item.label,
+              }}
               compact
               key={item.href}
             />

@@ -34,8 +34,7 @@ export const englishCopy = {
   projectsSection: {
     eyebrow: "Selected work",
     heading: "From idea to something real.",
-    description:
-      "Selected projects that show how I think, build, and learn.",
+    description: "Selected projects that show how I think, build, and learn.",
     technology: "Technology",
     repository: "View repository",
   },
@@ -49,8 +48,14 @@ export const englishCopy = {
         "CAZHSECURE admin dashboard with e-certificate statistics and cryptographic status",
       coverCaption: "CAZHSECURE admin dashboard",
       screenshots: [
-        { alt: "CAZHSECURE confirms an original certificate is valid", label: "Original document · valid" },
-        { alt: "CAZHSECURE detects a manipulated certificate document", label: "Modified document · rejected" },
+        {
+          alt: "CAZHSECURE confirms an original certificate is valid",
+          label: "Original document · valid",
+        },
+        {
+          alt: "CAZHSECURE detects a manipulated certificate document",
+          label: "Modified document · rejected",
+        },
       ],
       resultsTitle: "Thesis test results",
       resultLabels: [
@@ -79,7 +84,10 @@ export const englishCopy = {
       coverAlt: "SD Muhammadiyah Al Kautsar logo",
       coverCaption: "SD Muhammadiyah Al Kautsar identity",
       resultsTitle: "Key content",
-      resultLabels: ["new student admissions information", "student achievements, work, and activities"],
+      resultLabels: [
+        "new student admissions information",
+        "student achievements, work, and activities",
+      ],
       stackTitle: "Platform",
       actionLabel: "Visit website",
     },
@@ -91,7 +99,10 @@ export const englishCopy = {
       coverAlt: "Coastal view and cliffside trail at Menganti Beach, Kebumen",
       coverCaption: "Featured destination · Menganti Beach",
       resultsTitle: "Explore",
-      resultLabels: ["destinations and travel reviews", "food stories and recommendations"],
+      resultLabels: [
+        "destinations and travel reviews",
+        "food stories and recommendations",
+      ],
       stackTitle: "Platform",
       actionLabel: "Visit website",
     },
@@ -152,7 +163,12 @@ export const englishCopy = {
     heading: "Tools for bringing ideas to life.",
     description:
       "Technologies I've used in projects, academic work, and the learning process.",
-    categories: ["Web development", "Data & databases", "IoT & hardware", "Security & documents"],
+    categories: [
+      "Web development",
+      "Data & databases",
+      "IoT & hardware",
+      "Security & documents",
+    ],
   },
   contact: {
     eyebrow: "Connect",

@@ -30,7 +30,8 @@ function Certificates() {
             rel="noreferrer"
             target="_blank"
           >
-            {text?.archive ?? "Buka arsip sertifikat"} <span aria-hidden="true">↗</span>
+            {text?.archive ?? "Buka arsip sertifikat"}{" "}
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
 
@@ -52,7 +53,8 @@ function Certificates() {
                   {text?.titles?.[index] ?? certificate.title}
                 </h3>
                 <p className="mt-1 text-xs leading-5 text-muted sm:text-sm">
-                  {certificate.issuer} · {text?.dates?.[index] ?? certificate.date}
+                  {certificate.issuer} ·{" "}
+                  {text?.dates?.[index] ?? certificate.date}
                 </p>
               </div>
               <div className="flex flex-wrap gap-2 sm:justify-self-end">
@@ -63,7 +65,8 @@ function Certificates() {
                   rel="noreferrer"
                   target="_blank"
                 >
-                  {text?.viewDocument ?? "Lihat dokumen"} <span aria-hidden="true">↗</span>
+                  {text?.viewDocument ?? "Lihat dokumen"}{" "}
+                  <span aria-hidden="true">↗</span>
                 </a>
                 {certificate.verificationUrl && (
                   <a

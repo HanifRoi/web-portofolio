@@ -12,7 +12,8 @@ function Footer() {
             {text?.open ?? "Terbuka untuk peluang kerja dan kolaborasi."}
           </p>
           <p className="mt-1 text-xs leading-5 text-muted">
-            {text?.description ?? "Untuk membahas posisi, proyek, atau kerja sama, kirim email ke "}
+            {text?.description ??
+              "Untuk membahas posisi, proyek, atau kerja sama, kirim email ke "}
             <a
               className="font-semibold text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-cobalt"
               href="mailto:roi.hanifroihan@gmail.com"
