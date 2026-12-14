@@ -105,6 +105,9 @@ export const englishCopy = {
     viewDocument: "View document",
     ariaViewDocument: "View document: ",
     types: [
+      "SQL course",
+      "AI-assisted web development class",
+      "Coding camp · Software Engineering",
       "Intellectual property rights",
       "Professional course · 36.5 hours",
       "Professional course · 10.5 hours",
@@ -116,6 +119,9 @@ export const englishCopy = {
       "Public lecture",
     ],
     titles: [
+      "SQL 101: Learn SQL from Scratch",
+      "Free Class: Website Development with AI",
+      "Coding Camp Software Engineering",
       "E-Certificate Digital Signature Detection & Security Application",
       "Laravel: Beginner to Advanced",
       "React.js: Beginner to Advanced",
@@ -127,6 +133,9 @@ export const englishCopy = {
       "Data Analysis and Visualization Using Tableau",
     ],
     dates: [
+      "December 2026",
+      "December 2026",
+      "December 2026",
       "August 2026",
       "November 2026",
       "November 2026",
