@@ -33,14 +33,19 @@ function ProjectCard({ project, projectCount, text }) {
                 <figure className="min-w-0" key={screenshot.src}>
                   <div className="overflow-hidden border border-line bg-white">
                     <img
-                      alt={projectText?.screenshots?.[index]?.alt ?? screenshot.alt}
+                      alt={
+                        projectText?.screenshots?.[index]?.alt ?? screenshot.alt
+                      }
                       className="aspect-[1.5] w-full object-cover object-top"
                       loading="lazy"
                       src={screenshot.src}
                     />
                   </div>
                   <figcaption className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold text-muted sm:text-xs">
-                    <span>{projectText?.screenshots?.[index]?.label ?? screenshot.label}</span>
+                    <span>
+                      {projectText?.screenshots?.[index]?.label ??
+                        screenshot.label}
+                    </span>
                     <span className="font-mono">0{index + 2} / 03</span>
                   </figcaption>
                 </figure>
@@ -88,7 +93,10 @@ function ProjectCard({ project, projectCount, text }) {
 
           <div className="mt-7 border-t border-line pt-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-ink">
-              {projectText?.stackTitle ?? project.stackTitle ?? text?.projectsSection?.technology ?? "Teknologi"}
+              {projectText?.stackTitle ??
+                project.stackTitle ??
+                text?.projectsSection?.technology ??
+                "Teknologi"}
             </p>
             <ul className="flex flex-wrap gap-2">
               {project.stack.map((technology) => (
@@ -108,7 +116,10 @@ function ProjectCard({ project, projectCount, text }) {
             rel="noreferrer"
             target="_blank"
           >
-            {projectText?.actionLabel ?? project.actionLabel ?? text?.projectsSection?.repository ?? "Lihat repository"}{" "}
+            {projectText?.actionLabel ??
+              project.actionLabel ??
+              text?.projectsSection?.repository ??
+              "Lihat repository"}{" "}
             <span aria-hidden="true">↗</span>
           </a>
         </div>

@@ -32,7 +32,8 @@ function Hero() {
             className={`inline-flex ${actionLinkClass} ${actionLinkVariants.paper} min-h-12 px-5 text-sm`}
             href="#projects"
           >
-            {text?.explore ?? "Jelajahi Proyek"} <span aria-hidden="true">↘</span>
+            {text?.explore ?? "Jelajahi Proyek"}{" "}
+            <span aria-hidden="true">↘</span>
           </a>
           <a
             className={`hidden ${actionLinkClass} ${actionLinkVariants.cobalt} min-h-12 px-5 text-sm sm:inline-flex`}
@@ -60,7 +61,9 @@ function Hero() {
 
       <figure className="overflow-hidden border border-line bg-white">
         <img
-          alt={text?.portraitAlt ?? "Hanif Roihan berdiri dengan tangan terlipat"}
+          alt={
+            text?.portraitAlt ?? "Hanif Roihan berdiri dengan tangan terlipat"
+          }
           className="aspect-4/5 w-full object-cover object-center"
           fetchPriority="high"
           height="650"
