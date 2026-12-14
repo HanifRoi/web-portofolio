@@ -17,7 +17,11 @@ import {
   Radio,
   Send,
 } from "lucide-react";
-import { SiFacebook, SiGithub, SiInstagram } from "@icons-pack/react-simple-icons";
+import {
+  SiFacebook,
+  SiGithub,
+  SiInstagram,
+} from "@icons-pack/react-simple-icons";
 
 export const navigation = [
   { label: "Tentang", href: "#about" },
@@ -160,6 +164,31 @@ export const projects = [
 export const certificates = [
   {
     year: "2026",
+    type: "Kursus SQL",
+    title: "SQL 101: Belajar SQL dari Nol",
+    issuer: "Ngulik Data",
+    date: "Desember 2026",
+    file: "sql-101-certificate_Hanif_Roihan.png",
+    verificationUrl: "https://ngulikdata.com/certificates/5VhGeNJQOcho",
+  },
+  {
+    year: "2026",
+    type: "Kelas pengembangan web dengan AI",
+    title: "Free Class Website Development with AI",
+    issuer: "Special Skill Indonesia",
+    date: "Desember 2026",
+    file: "Sertifikat-Website Development with AI - Hanif Roihan.png",
+  },
+  {
+    year: "2026",
+    type: "Coding camp · Software Engineering",
+    title: "Coding Camp Software Engineering",
+    issuer: "RevoU",
+    date: "Desember 2026",
+    file: "CCSE_roi.hanifroihan@gmail.com_CCSE-301126-01-1-00033.pdf",
+  },
+  {
+    year: "2026",
     type: "Hak Kekayaan Intelektual",
     title: "Aplikasi Deteksi & Keamanan Tanda Tangan Digital E-Sertifikat",
     issuer: "Kemenkumham RI",
@@ -233,7 +262,7 @@ export const certificates = [
 ];
 
 export const certificateUrl = (file) =>
-  `https://github.com/HanifRoi/my-certificates/blob/main/sertifikat/${file}`;
+  `https://github.com/HanifRoi/my-certificates/blob/main/sertifikat/${encodeURIComponent(file)}`;
 
 export const toolGroups = [
   {

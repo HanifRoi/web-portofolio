@@ -1,22 +1,23 @@
-import { projects, actionLinkClass, actionLinkVariants } from "../data/portfolioData";
-import { useLanguage } from "../context/LanguageContext";
+import {
+  projects,
+  actionLinkClass,
+  actionLinkVariants,
+} from "../data/portfolioData";
 
-function ProjectCard({ project, projectCount, copy }) {
-  const translated = copy?.projectItems[project.number];
-
+function ProjectCard({ project, projectCount }) {
   return (
     <article className="min-w-0 py-10 first:pt-0 last:pb-0 sm:py-14">
       <div className="grid gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12">
         <div className="min-w-0">
           <figure className="overflow-hidden border border-line bg-[#eef0f4]">
             <img
-              alt={translated?.coverAlt ?? project.cover.alt}
+              alt={project.cover.alt}
               className={`w-full ${project.cover.fit === "cover" ? "aspect-[1.4] object-cover object-center sm:aspect-[1.65]" : "aspect-[1.65] object-contain"}`}
               loading="lazy"
               src={project.cover.src}
             />
             <figcaption className="flex items-center justify-between gap-4 border-t border-line bg-white px-4 py-3 text-xs font-medium text-muted sm:px-5">
-              <span>{translated?.coverCaption ?? project.cover.caption}</span>
+              <span>{project.cover.caption}</span>
               <span className="font-mono">
                 01 / 0{project.verificationScreenshots.length + 1}
               </span>
@@ -29,14 +30,14 @@ function ProjectCard({ project, projectCount, copy }) {
                 <figure className="min-w-0" key={screenshot.src}>
                   <div className="overflow-hidden border border-line bg-white">
                     <img
-                      alt={translated?.screenshots?.[index]?.alt ?? screenshot.alt}
+                      alt={screenshot.alt}
                       className="aspect-[1.5] w-full object-cover object-top"
                       loading="lazy"
                       src={screenshot.src}
                     />
                   </div>
                   <figcaption className="mt-2 flex items-center justify-between gap-2 text-[10px] font-semibold text-muted sm:text-xs">
-                    <span>{translated?.screenshots?.[index]?.label ?? screenshot.label}</span>
+                    <span>{screenshot.label}</span>
                     <span className="font-mono">0{index + 2} / 03</span>
                   </figcaption>
                 </figure>
@@ -48,7 +49,7 @@ function ProjectCard({ project, projectCount, copy }) {
         <div className="flex min-w-0 flex-col">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-xs font-bold uppercase tracking-[0.12em] text-cobalt">
-              {translated?.category ?? project.category}
+              {project.category}
             </p>
             <span className="font-mono text-xs text-muted">
               {project.number} / 0{projectCount}
@@ -58,24 +59,24 @@ function ProjectCard({ project, projectCount, copy }) {
             {project.title}
           </h3>
           <p className="mt-3 font-display text-lg font-medium leading-snug text-muted sm:text-xl">
-            {translated?.subtitle ?? project.subtitle}
+            {project.subtitle}
           </p>
           <p className="mt-6 text-sm leading-7 text-muted sm:text-base">
-            {translated?.description ?? project.description}
+            {project.description}
           </p>
 
           <div className="mt-7 border-t border-line pt-5">
             <p className="mb-4 text-xs font-bold uppercase tracking-[0.12em] text-ink">
-              {translated?.resultsTitle ?? project.resultsTitle}
+              {project.resultsTitle}
             </p>
             <div className="grid grid-cols-2 gap-x-4 gap-y-5 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3">
-              {project.results.map((result, index) => (
+              {project.results.map((result) => (
                 <div className="min-w-0" key={result.label}>
                   <p className="font-display text-2xl font-semibold text-ink sm:text-3xl">
-                    {translated?.resultValues?.[index] ?? result.value}
+                    {result.value}
                   </p>
                   <p className="mt-1 text-[11px] leading-5 text-muted sm:text-xs">
-                    {translated?.resultLabels?.[index] ?? result.label}
+                    {result.label}
                   </p>
                 </div>
               ))}
@@ -84,7 +85,7 @@ function ProjectCard({ project, projectCount, copy }) {
 
           <div className="mt-7 border-t border-line pt-5">
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.12em] text-ink">
-              {translated?.stackTitle ?? project.stackTitle ?? copy?.projectsSection.technology ?? "Teknologi"}
+              {project.stackTitle || "Teknologi"}
             </p>
             <ul className="flex flex-wrap gap-2">
               {project.stack.map((technology) => (
@@ -104,7 +105,8 @@ function ProjectCard({ project, projectCount, copy }) {
             rel="noreferrer"
             target="_blank"
           >
-            {translated?.actionLabel ?? project.actionLabel ?? copy?.projectsSection.repository ?? "Lihat repository"} <span aria-hidden="true">↗</span>
+            {project.actionLabel || "Lihat repository"}{" "}
+            <span aria-hidden="true">↗</span>
           </a>
         </div>
       </div>
@@ -113,9 +115,6 @@ function ProjectCard({ project, projectCount, copy }) {
 }
 
 function Projects() {
-  const { copy } = useLanguage();
-  const text = copy?.projectsSection;
-
   return (
     <section
       className="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 sm:py-20 lg:px-16 lg:py-24"
@@ -124,19 +123,15 @@ function Projects() {
       <div className="mb-10 flex flex-col gap-5 border-b border-line pb-7 sm:mb-12 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="mb-4 text-xs font-bold uppercase tracking-[0.14em] text-cobalt">
-            02 / {text?.eyebrow ?? "Karya pilihan"}
+            02 / Karya pilihan
           </p>
           <h2 className="font-display text-4xl font-medium leading-tight text-ink sm:text-5xl">
-            {text?.heading ?? "Dari ide, menjadi sesuatu."}
+            Dari ide, menjadi sesuatu.
           </h2>
         </div>
         <p className="max-w-md text-sm leading-6 text-muted sm:text-base">
-          {text?.description ?? (
-            <>
-              Proyek pilihan yang menunjukkan cara saya berpikir, membangun, dan
-              belajar.
-            </>
-          )}
+          Proyek pilihan yang menunjukkan cara saya berpikir, membangun, dan
+          belajar.
         </p>
       </div>
 
@@ -146,7 +141,6 @@ function Projects() {
             key={project.number}
             project={project}
             projectCount={projects.length}
-            copy={copy}
           />
         ))}
       </div>
