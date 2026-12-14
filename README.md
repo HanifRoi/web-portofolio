@@ -4,6 +4,7 @@ Website portofolio personal untuk memperkenalkan latar belakang, proyek, sertifi
 ![Hanif Roihan](public/images/hanif-roihan.png)
 
 ## Fitur
+
 - Hero dengan foto profil, ringkasan, dan tombol menuju proyek, kontak, serta CV.
 - Navigasi sticky dengan penanda section aktif saat halaman digulir.
 - Showcase proyek dengan gambar, deskripsi, teknologi, hasil pengujian, dan tautan terkait.
@@ -11,6 +12,7 @@ Website portofolio personal untuk memperkenalkan latar belakang, proyek, sertifi
 - Toolkit yang dikelompokkan berdasarkan bidang.
 - Tautan media sosial dan email.
 - Layout responsif untuk desktop dan perangkat mobile.
+
 ## Proyek yang Ditampilkan
 
 - **CAZHSECURE**: sistem verifikasi e-sertifikat berbasis tanda tangan digital RSA 2048-bit dan hashing SHA3-512.
@@ -20,18 +22,19 @@ Website portofolio personal untuk memperkenalkan latar belakang, proyek, sertifi
 
 ## Teknologi
 
-| Area | Teknologi |
-| --- | --- |
-| UI | React 19.3.1 |
-| Build dan dev server | Vite 8.4.0 |
-| Styling | Tailwind CSS 4.3.5 |
-| Integrasi Tailwind | `@tailwindcss/vite` 4.3.5 |
-| Plugin React untuk Vite | `@vitejs/plugin-react` 6.3.0 |
-| Ikon antarmuka | `lucide-react` 1.84.0 |
-| Ikon brand | `@icons-pack/react-simple-icons` 13.16.0 |
-| Bahasa source | JavaScript dengan JSX, ES modules |
+| Area                    | Teknologi                                |
+| ----------------------- | ---------------------------------------- |
+| UI                      | React 19.3.1                             |
+| Build dan dev server    | Vite 8.4.0                               |
+| Styling                 | Tailwind CSS 4.3.5                       |
+| Integrasi Tailwind      | `@tailwindcss/vite` 4.3.5                |
+| Plugin React untuk Vite | `@vitejs/plugin-react` 6.3.0             |
+| Ikon antarmuka          | `lucide-react` 1.84.0                    |
+| Ikon brand              | `@icons-pack/react-simple-icons` 13.16.0 |
+| Bahasa source           | JavaScript dengan JSX, ES modules        |
 
 Versi di atas adalah versi dependency yang tercatat pada lockfile saat README ini diperbarui.
+
 ## Library dan Tool Pengembangan
 
 - **Lucide React** menyediakan ikon antarmuka untuk toolkit dan kontak.
@@ -40,6 +43,7 @@ Versi di atas adalah versi dependency yang tercatat pada lockfile saat README in
 - **Vite React plugin** mengaktifkan transformasi JSX dan React Fast Refresh selama pengembangan.
 
 ## Menjalankan Secara Lokal
+
 Pastikan Node.js dan npm sudah terpasang, lalu jalankan:
 
 ```bash
@@ -48,16 +52,18 @@ npm run dev
 ```
 
 Buka alamat lokal yang dicetak oleh Vite di terminal.
+
 ## Perintah Tersedia
 
-| Perintah | Kegunaan |
-| --- | --- |
-| `npm run dev` | Menjalankan development server dengan hot reload. |
-| `npm run build` | Membuat build production ke folder `dist/`. |
-| `npm run preview` | Menjalankan preview lokal dari hasil build. |
-| `npm run lint` | Menjalankan ESLint pada project. |
+| Perintah          | Kegunaan                                          |
+| ----------------- | ------------------------------------------------- |
+| `npm run dev`     | Menjalankan development server dengan hot reload. |
+| `npm run build`   | Membuat build production ke folder `dist/`.       |
+| `npm run preview` | Menjalankan preview lokal dari hasil build.       |
+| `npm run lint`    | Menjalankan ESLint pada project.                  |
 
 ## Struktur Utama
+
 ```text
 public/
 	CV_Hanif_Roihan.pdf
@@ -70,6 +76,7 @@ vite.config.js            Konfigurasi Vite, React, dan Tailwind
 ```
 
 ## Memperbarui Konten
+
 - Data proyek, sertifikat, toolkit, dan tautan sosial berada di `src/App.jsx`.
 - Foto dan gambar proyek disimpan di `public/images/`.
 - File CV berada di `public/CV_Hanif_Roihan.pdf`; ganti file tersebut jika CV diperbarui.
@@ -78,6 +85,7 @@ vite.config.js            Konfigurasi Vite, React, dan Tailwind
 ## Pemilik
 
 **Hanif Roihan** · Ilmu Komputer · Indonesia
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
